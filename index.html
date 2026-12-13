@@ -7,7 +7,7 @@
 <title>Nuran Hanıma Özel</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌷</text></svg>">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap');
 
   :root {
     --bg-deep:        #050607;
@@ -85,104 +85,23 @@
   }
   #startBtn:active { transform: translateY(0) scale(.97); }
 
-  #toggleViewBtn {
-    position: fixed;
-    top: max(22px, env(safe-area-inset-top, 22px));
-    left: max(22px, env(safe-area-inset-left, 22px));
-    width: 46px; height: 46px;
-    border-radius: 50%;
-    background: rgba(14, 18, 20, 0.72);
-    border: 1px solid rgba(255,255,255,0.14);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    color: rgba(255,255,255,0.85);
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 10;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  #nuranNote {
+    position: fixed; left: 0; right: 0; top: 80%;
+    z-index: 4; pointer-events: none;
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.3rem, 10vw, 3.6rem);
+    color: #9b1528;
+    text-shadow: 0 0 14px rgba(155, 21, 40, 0.55), 0 2px 10px rgba(0, 0, 0, 0.9);
     opacity: 0;
-    pointer-events: none;
-    transform: scale(0.85);
+    filter: blur(8px);
+    transform: translateY(14px);
+    transition: opacity 3.2s ease, filter 3.2s ease, transform 3.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  #toggleViewBtn.visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: scale(1);
-  }
-  #toggleViewBtn:hover {
-    background: rgba(40, 16, 12, 0.88);
-    border-color: rgba(255, 120, 60, 0.55);
-    color: #ff9a5c;
-    transform: scale(1.12);
-    box-shadow: 0 8px 28px rgba(0,0,0,0.7), 0 0 22px rgba(255, 120, 60, 0.35);
-  }
-  #toggleViewBtn svg { width: 22px; height: 22px; }
-
-  #cardOverlay {
-    position: fixed; inset: 0; z-index: 8;
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none;
-    background: rgba(0, 0, 0, 0.62);
-    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    padding: 16px;
-  }
-  #cardOverlay.open {
-    opacity: 1; pointer-events: auto;
-  }
-
-  .card {
-    width: min(84vw, 325px);
-    background: rgba(10, 14, 16, 0.93);
-    border-radius: 28px;
-    border: 1px solid rgba(255,255,255,0.10);
-    box-shadow:
-      0 28px 75px rgba(0,0,0,0.95),
-      0 0 35px rgba(255, 120, 60, 0.12),
-      0 0 0 1px rgba(255,255,255,0.04);
-    padding: 22px 20px 18px;
-    text-align: center;
-    transform: scale(0.92) translateY(12px);
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  #cardOverlay.open .card {
-    transform: scale(1) translateY(0);
-  }
-
-  .gif-container {
-    background: #ffffff;
-    border-radius: 18px;
-    padding: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.65);
-    width: 100%;
-    overflow: hidden;
-  }
-  .gif-container img {
-    width: 100%;
-    max-height: 150px;
-    object-fit: contain;
-    display: block;
-    mix-blend-mode: multiply;
-    border-radius: 10px;
-  }
-
-  .special-note {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(1.7rem, 6.5vw, 2.15rem);
-    font-weight: 600;
-    color: var(--accent-gold);
-    letter-spacing: 0.05em;
-    text-shadow:
-      0 4px 18px rgba(0,0,0,0.9),
-      0 0 20px rgba(255, 120, 60, 0.50),
-      0 0 35px rgba(220, 60, 40, 0.25);
-    text-align: center;
-    margin: 16px 0 4px;
-  }
+  #nuranNote.show { opacity: 1; filter: blur(0); transform: translateY(0); }
 
   @media (prefers-reduced-motion: reduce) {
-    #startScreen, #cardOverlay { transition: opacity .3s linear; }
+    #startScreen, #nuranNote { transition: opacity .3s linear; }
   }
 </style>
 </head>
@@ -195,21 +114,7 @@
   <button id="startBtn">Tıkla</button>
 </div>
 
-<button id="toggleViewBtn" aria-label="Nuran'a Özel Not" title="Nuran'a Özel Not">
-  <svg viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
-  </svg>
-</button>
-
-<div id="cardOverlay">
-  <div class="card" id="playerCard">
-    <div class="gif-container">
-      <img id="cardGif" data-src="https://media.giphy.com/media/5adwhTVSnS9SF9JplA/giphy.gif" alt="Sevimli kurbağa" />
-    </div>
-
-    <div class="special-note">Nuran Hanıma Özel</div>
-  </div>
-</div>
+<div id="nuranNote">Nuran Hanıma Özel</div>
 
 <script>
 (function () {
@@ -217,6 +122,7 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = document.getElementById('flowerCanvas');
+  const note   = document.getElementById('nuranNote');
   const ctx    = canvas.getContext('2d');
   let dpr = 1;
 
@@ -229,7 +135,7 @@
     lastVW = vw; lastVH = vh;
 
     const isMobile = vw < 600;
-    dpr = isMobile ? Math.min(2, window.devicePixelRatio || 1) : Math.max(1, Math.min(1.5, window.devicePixelRatio || 1));
+    dpr = isMobile ? Math.min(1.5, window.devicePixelRatio || 1) : Math.max(1, Math.min(1.5, window.devicePixelRatio || 1));
     canvas.width  = Math.floor(vw * dpr);
     canvas.height = Math.floor(vh * dpr);
     canvas.style.width  = vw + 'px';
@@ -276,6 +182,7 @@
     const unit = Math.min(W0 * 0.026, H0 * 0.016);
     sizeScale = Math.max(1, Math.min(1.7, unit / 9));
     const tieY = H0 * 0.5 + unit * 14;
+    note.style.top = (tieY + unit * 10) + 'px'; // yazı buketin hemen altında
 
     function n(k) { return Math.round(k * m); }
     function push(x, y, c, s, d) {
@@ -413,7 +320,7 @@
   ];
 
   const isMobileScreen = window.innerWidth < 600;
-  const PARTICLE_COUNT = isMobileScreen ? 5600 : 7000;
+  const PARTICLE_COUNT = isMobileScreen ? 3800 : 7000;
 
   const ATLAS_COLORS = [];
   const colorCol = {};
@@ -427,7 +334,7 @@
     if (colorCol[c] === undefined) { colorCol[c] = ATLAS_COLORS.length; ATLAS_COLORS.push(c); }
   });
 
-  const MAX_SPRITE = Math.ceil((isMobileScreen ? 6.8 : 8.5) * 1.7 * 1.35);
+  const MAX_SPRITE = Math.ceil((isMobileScreen ? 7.4 : 8.5) * 1.7 * 1.35);
   const cellSize = [], cellY = [];
   let atlas = null, atlasDpr = 0;
 
@@ -475,7 +382,7 @@
       flightDuration: rand(1450, 2450),
       swirlSign:      Math.random() < .5 ? -1 : 1,
       swirlAmp:       rand(0.08, 0.28),
-      size:           isMobileScreen ? rand(2.6, 6.8) : rand(3.2, 8.5),
+      size:           isMobileScreen ? rand(3.0, 7.4) : rand(3.2, 8.5),
       baseCol:        colorCol[color],
       baseRotation:   rand(0, Math.PI * 2),
       rotFreq:        rand(0.00055, 0.00130),
@@ -518,7 +425,7 @@
   function frame(now) {
     requestAnimationFrame(frame);
 
-    if (now - lastFrame < 12) return;
+    if (now - lastFrame < (isMobileScreen ? 30 : 12)) return; // telefonda ~30 fps yeterli, pil ve ısınma için
     lastFrame = now;
 
     if (needsResize) { needsResize = false; resizeCanvas(); }
@@ -615,9 +522,6 @@
 
   const startScreen   = document.getElementById('startScreen');
   const startBtn      = document.getElementById('startBtn');
-  const toggleViewBtn = document.getElementById('toggleViewBtn');
-  const cardOverlay   = document.getElementById('cardOverlay');
-  const cardGif       = document.getElementById('cardGif');
 
   startBtn.addEventListener('click', function () {
     startScreen.classList.add('hidden');
@@ -642,22 +546,10 @@
       setTimeout(function () {
         appState = 'settled';
         settledAt = performance.now();
-        toggleViewBtn.classList.add('visible');
+        note.classList.add('show');
       }, maxDur + 300);
     }, delay);
   }, { once: true });
-
-  toggleViewBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    if (!cardGif.getAttribute('src')) cardGif.src = cardGif.dataset.src;
-    cardOverlay.classList.toggle('open');
-  });
-
-  cardOverlay.addEventListener('click', function (e) {
-    if (e.target === cardOverlay) {
-      cardOverlay.classList.remove('open');
-    }
-  });
 
   resizeCanvas();
 })();
