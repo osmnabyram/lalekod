@@ -166,8 +166,8 @@
   // Lale renk paletleri: her lale kendi tonlarıyla
   const PAL = {
     white:  { base: '#dfe9bf', main: '#ffffff', hi: '#fffdf7', shade: '#e6e1d4', deep: '#ccc5b2', vein: '#eee9da', edge: '#ffffff' },
-    red:    { base: '#3a0309', main: '#8a0b1c', hi: '#a8162b', shade: '#64071a', deep: '#420510', vein: '#6e0815', edge: '#c0213a' },
-    orange: { base: '#f2b22a', main: '#f2650f', hi: '#ff8c3a', shade: '#cf4f08', deep: '#9c3a05', vein: '#ff7a22', edge: '#ffa552' }
+    navy:   { base: '#0b1230', main: '#22357a', hi: '#3a52a8', shade: '#172457', deep: '#0d163a', vein: '#1b2b66', edge: '#6a86d6' },
+    brown:  { base: '#3a220f', main: '#7d4b25', hi: '#9c673a', shade: '#5c3519', deep: '#3e2310', vein: '#6a3f1f', edge: '#c08a55' }
   };
   const GREEN = { stem: '#3d7a46', stemDark: '#25502d', stemLight: '#5e9a5f', leaf: '#4b8a5c', leafDark: '#2c5a3b', leafLight: '#80b88e' };
   const RIBBON = { main: '#f4e4c1', dark: '#c9a15e' };
@@ -191,8 +191,8 @@
 
     // Soldaki kırmızı sola, sağdaki turuncu sağa yatık, ortadaki beyaz dik
     const tulips = [
-      { pal: PAL.red,    tx: cx - unit * 0.45, bx: cx - unit * 8.5, by: tieY - unit * 19, a: -0.38 },
-      { pal: PAL.orange, tx: cx + unit * 0.45, bx: cx + unit * 8.5, by: tieY - unit * 19, a:  0.38 },
+      { pal: PAL.navy,   tx: cx - unit * 0.45, bx: cx - unit * 8.5, by: tieY - unit * 19, a: -0.38 },
+      { pal: PAL.brown,  tx: cx + unit * 0.45, bx: cx + unit * 8.5, by: tieY - unit * 19, a:  0.38 },
       { pal: PAL.white,  tx: cx,               bx: cx,              by: tieY - unit * 23, a:  0 }
     ];
 
@@ -312,11 +312,11 @@
     if (particles.length > 0) assignTargets();
   }
 
-  // Başlangıçta dağınık duran kalplerin renkleri: beyaz, koyu kırmızı, turuncu
+  // Başlangıçta dağınık duran kalplerin renkleri: beyaz, lacivert, kahverengi
   const PARTICLE_COLORS = [
     '#ffffff', '#fff6ee', '#ffffff',
-    '#8a0b1c', '#a8162b', '#6e0815',
-    '#f2650f', '#ff8c3a', '#ffa552'
+    '#22357a', '#3a52a8', '#6a86d6',
+    '#7d4b25', '#9c673a', '#c08a55'
   ];
 
   const isMobileScreen = window.innerWidth < 600;
